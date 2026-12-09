@@ -19,16 +19,27 @@ Most fasting apps want to be your coach, your food diary and your subscription. 
 - **🛑 Red means wait.** While you're fasting, the widget shows a stop sign and counts down to your next meal.
 - **🥦 Green means go.** When your eating window opens, it turns green, shows a broccoli, and counts down to when the window closes.
 - **📍 See your whole day.** A slim 24-hour bar along the bottom shows where your eating window sits and where you are right now.
+- **📐 Fits any spot.** Shrink it to a 2×1 sliver and it shows only the icon and the countdown.
 
 ## Set it once, then forget it
 
 <p align="center">
-  <img src="docs/screenshots/settings.png" alt="QuickFast settings: ratio presets, a draggable eating window on a 24-hour timeline, and notification options" width="45%" />
+  <img src="docs/screenshots/app-status.png" alt="QuickFast app: a green 'Time to eat' card with a live countdown, above ratio presets and a ratio slider" width="45%" />
+  &nbsp;
+  <img src="docs/screenshots/app-controls.png" alt="QuickFast app: a draggable eating window on a 24-hour timeline, and notification options for sound, vibrate or silent" width="45%" />
 </p>
 
 - **Pick your ratio.** One tap for 12:12, 14:10, 16:8, 18:6, 20:4 or 23:1, or slide to any whole-hour split.
-- **Drag your window.** Slide your eating window along a 24-hour timeline to fit your life. Late eater? Drag it past midnight and it wraps around: starts tonight, ends tomorrow morning.
+- **Drag your window.** Slide your eating window along a 24-hour timeline, with a little haptic tick every 15 minutes. Late eater? Drag it past midnight and it wraps around: starts tonight, ends tomorrow morning.
 - **Choose how it nudges you.** Get a notification when each window starts, with sound, vibration only, or silently in your notification tray. Or switch notifications off entirely.
+
+## Feels like part of your phone
+
+QuickFast is built with Google's latest design system, **Material 3 Expressive**.
+
+- **Your colors.** The app picks up your wallpaper's palette through Material You, so it matches the rest of your phone. Red and green stay put, because they're the message.
+- **Expressive by default.** Buttons change shape when you choose them, the header shrinks as you scroll, and the icons sit in Material's playful cookie shape.
+- **Launcher-native widget.** The widget uses your launcher's own corner radius and opening animation.
 
 ## Small by design
 
@@ -53,7 +64,7 @@ QuickFast isn't on the Play Store yet. To build and install it yourself:
 
 3. Long-press your home screen → **Widgets** → **QuickFast**, and drag it out.
 
-Requires Android 8.0 or later.
+Requires Android 8.0 or later. Wallpaper-matched colors need Android 12 or later; older phones get QuickFast's own green theme.
 
 ## Good to know
 
