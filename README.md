@@ -1,36 +1,62 @@
 # QuickFast
 
-A home-screen widget for intermittent fasting.
+**Intermittent fasting, super simple, on purpose.**
 
-- **Red with a stop sign** while you're fasting, with a live countdown to your next meal.
-- **Green with a broccoli** during your eating window, with a countdown to when it closes.
-- A small 24-hour bar along the bottom shows where your eating window sits in the day, plus a marker for "now".
+QuickFast is one widget that answers one question: *can I eat right now?*
 
-## Settings (tap the widget, or open the QuickFast app)
+Glance at your home screen. **Red** means you're fasting. **Green** means it's time to eat. A live countdown tells you how long until that changes. No accounts, no streaks, no meal logging, no paywall. Just your window, on your home screen.
 
-- **Ratio**: pick a preset (12:12, 14:10, 16:8, 18:6, 20:4, 23:1) or use the slider for any whole-hour ratio.
-- **Eating window**: drag the green block along the 24-hour timeline, or nudge it with −15 / +15 min. If it runs past midnight it wraps around: it starts late one day and ends early the next. The timeline shows both pieces.
-- **Notifications**: a switch turns them on or off. When they're on, pick **Sound**, **Vibrate only**, or **Silent (notification tray only)**. "Send a test notification" shows what you'll get.
+<p align="center">
+  <img src="docs/screenshots/widget-fasting.png" alt="QuickFast widget while fasting: red, with a stop sign and a countdown to the next meal" width="45%" />
+  &nbsp;
+  <img src="docs/screenshots/widget-eating.png" alt="QuickFast widget during the eating window: green, with a broccoli and a countdown to when the window closes" width="45%" />
+</p>
 
-## Building
+## Why QuickFast
 
-The project targets Android 8.0+ (minSdk 26) and compiles against API 35.
+Most fasting apps want to be your coach, your food diary and your subscription. QuickFast wants to be a traffic light.
 
-1. Install [Android Studio](https://developer.android.com/studio).
-2. **File → Open** and pick this folder. Studio reads `gradle/wrapper/gradle-wrapper.properties` and downloads Gradle 8.11.1 itself. Accept any suggested AGP/Kotlin upgrades if you like.
-3. Plug in a phone with USB debugging on (or start an emulator) and press **Run**.
-4. Long-press your home screen → **Widgets** → **QuickFast**, and drag it out.
+- **🛑 Red means wait.** While you're fasting, the widget shows a stop sign and counts down to your next meal.
+- **🥦 Green means go.** When your eating window opens, it turns green, shows a broccoli, and counts down to when the window closes.
+- **📍 See your whole day.** A slim 24-hour bar along the bottom shows where your eating window sits and where you are right now.
 
-Or build from a terminal (needs JDK 17 and an Android SDK path in `local.properties`):
+## Set it once, then forget it
 
-```powershell
-.\gradlew.bat assembleDebug testDebugUnitTest
-```
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="QuickFast settings: ratio presets, a draggable eating window on a 24-hour timeline, and notification options" width="45%" />
+</p>
 
-The APK lands in `app/build/outputs/apk/debug/app-debug.apk`. Unit tests for the schedule maths live in `app/src/test`.
+- **Pick your ratio.** One tap for 12:12, 14:10, 16:8, 18:6, 20:4 or 23:1, or slide to any whole-hour split.
+- **Drag your window.** Slide your eating window along a 24-hour timeline to fit your life. Late eater? Drag it past midnight and it wraps around: starts tonight, ends tomorrow morning.
+- **Choose how it nudges you.** Get a notification when each window starts, with sound, vibration only, or silently in your notification tray. Or switch notifications off entirely.
 
-## Notes
+## Small by design
 
-- Phase changes are driven by an alarm set for the exact boundary. On Android 13+ exact alarms are off by default for new apps; QuickFast falls back to inexact alarms, which may make the colour flip and notification arrive a few minutes late. To make them exact, go to **Settings → Apps → QuickFast → Alarms & reminders** and allow it.
-- The widget countdown ticks live. The small "now" marker on the widget's timeline is redrawn at each phase change and every 30 minutes.
-- Sound and vibration are fixed per notification channel on Android 8+, so QuickFast creates three channels (sound / vibrate / silent) and posts to the one you chose. If you edit a channel in system settings, that edit wins.
+- **Private.** Nothing leaves your phone. No account, no sign-in, no tracking.
+- **Light.** A handful of alarms a day. No background polling.
+- **Honest.** It does one thing and gets out of your way.
+
+---
+
+## Install
+
+QuickFast isn't on the Play Store yet. To build and install it yourself:
+
+1. Install [Android Studio](https://developer.android.com/studio), then **File → Open** this folder and press **Run** with your phone connected.
+2. Or build from a terminal (needs JDK 17 and an Android SDK path in `local.properties`):
+
+   ```powershell
+   .\gradlew.bat assembleDebug testDebugUnitTest
+   ```
+
+   Then install `app/build/outputs/apk/debug/app-debug.apk` with `adb install -r`.
+
+3. Long-press your home screen → **Widgets** → **QuickFast**, and drag it out.
+
+Requires Android 8.0 or later.
+
+## Good to know
+
+- **On-the-minute changes.** On Android 13 and later, apps can't set exact-time alarms by default, so the switch between red and green can arrive a few minutes late. Allow it under **Settings → Apps → QuickFast → Alarms & reminders** for on-the-minute changes.
+- **The "now" marker.** The countdown ticks live. The small "now" marker on the widget's timeline moves when a window starts or ends, and every 30 minutes in between.
+- **Channel settings win.** Android sets sound and vibration per notification channel, so QuickFast uses one channel each for sound, vibrate and silent. If you change one of those channels in system settings, your change wins.
