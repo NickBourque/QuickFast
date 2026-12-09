@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stop-sign octagon with a white bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M14.89,2L33.11,2L46,14.89L46,33.11L33.11,46L14.89,46L2,33.11L2,14.89Z" />
+    <path android:fillColor="#C62828"
+        android:pathData="M16.13,5L31.87,5L43,16.13L43,31.87L31.87,43L16.13,43L5,31.87L5,16.13Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M12,20.5L36,20.5L36,27.5L12,27.5Z" />
+</vector>
