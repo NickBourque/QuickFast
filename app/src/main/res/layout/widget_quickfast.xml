@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Root uses @android:id/background so launchers can animate the widget (Android 12+). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_fasting"
+    android:clipToOutline="true"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="@dimen/widget_padding">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,17 +18,17 @@
 
         <ImageView
             android:id="@+id/widget_icon"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:background="@drawable/bg_icon_badge"
             android:contentDescription="@string/cd_fasting"
-            android:padding="5dp"
+            android:padding="8dp"
             android:src="@drawable/ic_stop" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -34,20 +36,21 @@
                 android:id="@+id/widget_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
                 android:text="@string/widget_fast"
                 android:textColor="#FFFFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textSize="14sp" />
 
             <Chronometer
                 android:id="@+id/widget_countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:fontFeatureSettings="tnum"
                 android:maxLines="1"
                 android:textColor="#FFFFFFFF"
-                android:textSize="22sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
@@ -56,9 +59,9 @@
         android:id="@+id/widget_subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:maxLines="1"
+        android:layout_marginTop="8dp"
         android:ellipsize="end"
+        android:maxLines="1"
         android:text="@string/widget_preview_subtitle"
         android:textColor="#E6FFFFFF"
         android:textSize="13sp" />
@@ -67,7 +70,7 @@
         android:id="@+id/widget_timeline"
         android:layout_width="match_parent"
         android:layout_height="18dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="8dp"
         android:importantForAccessibility="no"
         android:scaleType="fitXY" />
 </LinearLayout>
